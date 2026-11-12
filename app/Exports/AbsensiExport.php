@@ -35,8 +35,8 @@ class AbsensiExport implements FromCollection, WithHeadings
                 'Tanggal'          => $item->tgl_masuk,
                 'Jam Masuk'        => $item->jam_masuk,
                 'Jam Pulang'       => $item->jam_pulang,
-                'Keterangan Masuk' => $item->keterangan_masuk,
-                'Keterangan Pulang'=> $item->keterangan_pulang,
+                'Keterangan Masuk' => $item->label_status,
+                'Keterangan Pulang'=> $item->keterangan_pulang === 'dinas luar' ? 'Dinas Luar (DL)' : $item->keterangan_pulang,
                 'Keterangan'       => $item->keterangan,
             ];
         });

@@ -7,6 +7,30 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Presensi Dinas Luar (DL)
+
+Jalankan `php artisan migrate` untuk menambahkan status DL dan kolom bukti pulang. Migrasi lama tidak diubah.
+
+Endpoint berikut memerlukan token Sanctum (`Authorization: Bearer <token>`) dan menerima `multipart/form-data`:
+
+| Aksi | Endpoint | Field wajib |
+| --- | --- | --- |
+| Mulai DL | `POST /api/v1/absen/dinas-luar/masuk` | `photo_masuk`, `keterangan`, `ttd` |
+| Selesai DL | `POST /api/v1/absen/dinas-luar/pulang` | `photo_pulang`, `keterangan`, `ttd` |
+
+Kedua endpoint juga tersedia dengan prefix `/api/v2/absen/dinas-luar`. Foto harus berupa gambar maksimal 10 MB, keterangan maksimal 255 karakter, dan tanda tangan berupa string seperti pada presensi biasa. Koordinat tidak diperlukan; tidak ada batas radius maupun jam kerja.
+
+- DL hanya dapat dimulai jika belum ada presensi apa pun pada tanggal tersebut.
+- Pulang DL harus dilakukan pada tanggal server yang sama, oleh pengguna yang memulai DL, dan hanya sekali. Sesi DL tidak dapat ditutup melalui endpoint pulang biasa.
+- Status tersimpan sebagai `dinas luar`; respons presensi/riwayat menyediakan `label_status: "Dinas Luar (DL)"`. Frontend dapat memakai field ini untuk menampilkan label. Ekspor detail juga menggunakan label tersebut.
+- DL masuk dalam `total_hadir`, bukan `total_izin`, termasuk ketika belum melakukan presensi pulang, mengikuti perhitungan presensi masuk biasa.
+- Foto, keterangan, dan tanda tangan masuk disimpan pada `photo_masuk`, `keterangan`, dan `ttd`. Bukti pulang disimpan terpisah pada `photo_keluar`, `catatan_pulang`, dan `ttd_pulang`, tanpa menimpa bukti masuk.
+- Respons sukses berisi `message` dan `data`. Validasi input menggunakan HTTP 422; konflik presensi atau sesi DL yang tidak tersedia menggunakan HTTP 403.
+
+Rollback migrasi mengubah status DL menjadi `hadir`/`normal` dan menghapus kolom bukti tambahan pulang. Cadangkan data sebelum rollback jika bukti DL harus dipertahankan.
+
+Pengujian fitur: `php vendor/bin/phpunit tests/Feature/DinasLuarTest.php`. Gunakan database MySQL khusus testing melalui konfigurasi environment; konfigurasi SQLite bawaan masih terhambat migrasi role lama yang menggunakan sintaks MySQL.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

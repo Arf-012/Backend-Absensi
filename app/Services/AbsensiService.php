@@ -192,6 +192,10 @@ class AbsensiService
             abort(403, 'Belum absen masuk' . ($user->role === 'satpam' ? ' hari ini atau kemarin' : ''));
         }
 
+        if ($absensi->keterangan_masuk === 'dinas luar') {
+            abort(403, 'Gunakan presensi pulang dinas luar');
+        }
+
         if ($absensi->jam_pulang) {
             abort(403, 'Sudah absen pulang');
         }

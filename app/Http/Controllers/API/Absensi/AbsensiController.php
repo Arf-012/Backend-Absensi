@@ -286,7 +286,9 @@ class AbsensiController extends Controller
             'keterangan_masuk',
             'keterangan_pulang',
             'keterangan',
-            'ttd'
+            'ttd',
+            'catatan_pulang',
+            'ttd_pulang'
         )->get();
 
         if ($absensi->isEmpty()) {
@@ -317,7 +319,7 @@ class AbsensiController extends Controller
 
         // Ambil data rekap kategori (hadir, izin, sakit, cuti, tidak hadir)
         $rekap = Absensi::selectRaw("
-                    SUM(CASE WHEN keterangan_masuk = 'hadir' THEN 1 ELSE 0 END) as total_hadir,
+                    SUM(CASE WHEN keterangan_masuk IN ('hadir', 'dinas luar') THEN 1 ELSE 0 END) as total_hadir,
                     SUM(CASE WHEN keterangan_masuk = 'izin' THEN 1 ELSE 0 END) as total_izin,
                     SUM(CASE WHEN keterangan_masuk = 'sakit' THEN 1 ELSE 0 END) as total_sakit,
                     SUM(CASE WHEN keterangan_masuk = 'cuti' THEN 1 ELSE 0 END) as total_cuti,
@@ -405,7 +407,7 @@ class AbsensiController extends Controller
         // 2. Cek apakah sudah absen masuk hari ini
         $sudahAbsen = Absensi::where('user_id', $user_id)
             ->whereDate('tgl_masuk', $today)
-            ->where('keterangan_masuk', '=', 'hadir')
+            ->whereIn('keterangan_masuk', ['hadir', 'dinas luar'])
             ->exists();
 
         if ($sudahAbsen) {
@@ -432,7 +434,13 @@ class AbsensiController extends Controller
             ->where(function ($query) use ($today, $yesterday, $user) {
                 $query->whereDate('tgl_masuk', $today);
                 if ($user->role === 'satpam') {
-                    $query->orWhereDate('tgl_masuk', $yesterday);
+                    $query->orWhere(function ($query) use ($yesterday) {
+                        $query->whereDate('tgl_masuk', $yesterday)
+                            ->where(function ($query) {
+                                $query->whereNull('keterangan_masuk')
+                                    ->orWhere('keterangan_masuk', '!=', 'dinas luar');
+                            });
+                    });
                 }
             })
             ->first();

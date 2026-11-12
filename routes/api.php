@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\Absensi\AbsensiController;
+use App\Http\Controllers\API\Absensi\DinasLuarController;
 use App\Http\Controllers\API\Absensi\V2\AbsensiControllerV2;
 use App\Http\Controllers\API\Admin\AdminController;
 use App\Http\Controllers\API\Auth\AuthController;
@@ -23,6 +24,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/masuk', [AbsensiControllerV2::class, 'masuk']);
             Route::post('/pulang', [AbsensiControllerV2::class, 'pulang']);
             Route::post('/izin', [AbsensiController::class, 'izin']);
+            Route::post('/dinas-luar/masuk', [DinasLuarController::class, 'masuk']);
+            Route::post('/dinas-luar/pulang', [DinasLuarController::class, 'pulang']);
             Route::get('/cek/{tanggal}', [AbsensiController::class, 'seeAbsensi']);
             Route::get('/see/{user_id}', [AbsensiController::class, 'getAbsensiByUserId']);
             Route::get('/recap/{user_id}', [AbsensiController::class, 'recapAbsensi']);
@@ -72,6 +75,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('v2')->group(function () {
         Route::prefix('/absen')->group(function () {
+            Route::post('/dinas-luar/masuk', [DinasLuarController::class, 'masuk']);
+            Route::post('/dinas-luar/pulang', [DinasLuarController::class, 'pulang']);
             Route::post('/masuk', [AbsensiControllerV2::class, 'masuk']);
             Route::post('/pulang', [AbsensiControllerV2::class, 'pulang']);
         });

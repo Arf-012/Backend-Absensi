@@ -18,10 +18,21 @@ class Absensi extends Model
         'keterangan_masuk',
         'keterangan_pulang',
         'keterangan',
+        'catatan_pulang',
+        'ttd_pulang',
         'predikat',
         'ttd',
         'shift',
     ];
+
+    protected $appends = ['label_status'];
+
+    public function getLabelStatusAttribute()
+    {
+        return $this->keterangan_masuk === 'dinas luar'
+            ? 'Dinas Luar (DL)'
+            : $this->keterangan_masuk;
+    }
 
     public function user()
     {

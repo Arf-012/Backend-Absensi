@@ -6,6 +6,7 @@ use App\Http\Controllers\API\Absensi\V2\AbsensiControllerV2;
 use App\Http\Controllers\API\Admin\AdminController;
 use App\Http\Controllers\API\Auth\AuthController;
 use App\Http\Controllers\API\Laporan\LaporanController;
+use App\Http\Controllers\API\Laporan\LaporanHarianTuController;
 use App\Http\Controllers\API\Log\LogController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,9 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/cek-izin/{user_id}', [AbsensiController::class, 'cekAbsenIzin']);
         });
         Route::prefix("/laporan")->group(function () {
+            Route::get('/harian/status', [LaporanHarianTuController::class, 'status']);
+            Route::post('/harian', [LaporanHarianTuController::class, 'store']);
+            Route::get('/harian/export', [LaporanHarianTuController::class, 'export']);
             Route::post("/create", [LaporanController::class, 'store']);
             Route::post("/update/{id}", [LaporanController::class, 'update']);
             Route::get("/show", [LaporanController::class, 'index']);

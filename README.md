@@ -31,6 +31,24 @@ Rollback migrasi mengubah status DL menjadi `hadir`/`normal` dan menghapus kolom
 
 Pengujian fitur: `php vendor/bin/phpunit tests/Feature/DinasLuarTest.php`. Gunakan database MySQL khusus testing melalui konfigurasi environment; konfigurasi SQLite bawaan masih terhambat migrasi role lama yang menggunakan sintaks MySQL.
 
+## Laporan Harian Tata Usaha
+
+Jalankan `php artisan migrate` untuk membuat tabel laporan harian TU. Template export ada di `resources/excel-templates/Format laporan Karyawan.xlsx`.
+
+Semua endpoint memerlukan token Sanctum. Fitur hanya dapat digunakan oleh pengguna dengan role `tata-usaha`.
+
+| Tujuan | Endpoint | Keterangan |
+| --- | --- | --- |
+| Cek status laporan hari ini | `GET /api/v1/laporan/harian/status` | Mengembalikan status presensi pulang, laporan, dan apakah laporan dapat diisi |
+| Simpan laporan harian | `POST /api/v1/laporan/harian` | JSON untuk dokumentasi berupa URL atau `multipart/form-data` untuk foto |
+| Export laporan bulanan | `GET /api/v1/laporan/harian/export?bulan=11&tahun=2026` | Mengunduh XLSX sesuai template untuk pengguna yang login |
+
+Field saat menyimpan: `lama_menit` (integer 1–1440), `kategori` (`Tata usaha`, `bendahara`, `perpustakaan`, `operator dapodik`, `workshop rpl`, `workshop dkv`, `workshop lpb`, `workshop tkj`, `workshop toi`, atau `lainnya`), `kategori_lainnya` jika kategori `lainnya`, `uraian_pekerjaan`, `status_pekerjaan` (`selesai`, `dalam pengerjaan`, atau `lainnya`), `status_lainnya` jika status `lainnya`, serta tepat salah satu dari `dokumentasi_foto` (gambar maksimal 10 MB) atau `dokumentasi_link` (URL valid). Uraian dapat merangkum lebih dari satu kegiatan dalam hari yang sama.
+
+Laporan hanya dapat dikirim setelah presensi pulang selesai pada hari server yang sama dan hanya satu laporan per hari. Tanggal dan pengguna diambil dari server/token, bukan dari request. Export menampilkan satu baris untuk setiap tanggal pada bulan pilihan; hari tanpa laporan tetap memiliki tanggal dengan kolom kegiatan kosong. Template tetap dipertahankan, bagian rincian mengikuti jumlah hari aktual (28–31), dan tautan dokumentasi disertakan pada kolom dokumentasi. Field identitas dan catatan template tidak diubah.
+
+Pengujian fitur: `php vendor/bin/phpunit tests/Feature/LaporanHarianTuTest.php` menggunakan database MySQL testing karena migrasi role lama tidak kompatibel dengan SQLite.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

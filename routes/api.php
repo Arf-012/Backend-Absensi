@@ -6,6 +6,7 @@ use App\Http\Controllers\API\Absensi\V2\AbsensiControllerV2;
 use App\Http\Controllers\API\Admin\AdminController;
 use App\Http\Controllers\API\Auth\AuthController;
 use App\Http\Controllers\API\Laporan\LaporanController;
+use App\Http\Controllers\API\Laporan\LaporanTataUsahaController;
 use App\Http\Controllers\API\Log\LogController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -80,6 +81,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/masuk', [AbsensiControllerV2::class, 'masuk']);
             Route::post('/pulang', [AbsensiControllerV2::class, 'pulang']);
         });
+        Route::post('/tambah-laporan', [LaporanTataUsahaController::class, 'store']);
+Route::get('/export-laporan-tu', [LaporanTataUsahaController::class, 'export']);
     });
 
 

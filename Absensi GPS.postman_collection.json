@@ -405,6 +405,135 @@
       "name": "Admin",
       "item": [
         {
+          "name": "Jadwal Guru CRUD",
+          "item": [
+            {
+              "name": "Get Jadwal Guru",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}],
+                "url": "{{BASE_URL}}/api/v1/admin/jadwal-guru"
+              },
+              "response": []
+            },
+            {
+              "name": "Create Jadwal Guru",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"nama_guru\": \"Nama Guru Contoh\",\n  \"kode_guru\": \"21\",\n  \"hari_id\": 1\n}", "options": {"raw": {"language": "json"}}},
+                "url": "{{BASE_URL}}/api/v1/admin/jadwal-guru"
+              },
+              "response": []
+            },
+            {
+              "name": "Import Jadwal Guru dari Excel",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "POST",
+                "header": [{"key": "Accept", "value": "application/json"}],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {"key": "file", "type": "file", "src": "{{JADWAL_GURU_FILE}}"},
+                    {"key": "replace", "value": "false", "type": "text", "description": "true = hapus jadwal lama, false = tambah/update tanpa menghapus data lama"}
+                  ]
+                },
+                "url": "{{BASE_URL}}/api/v1/admin/jadwal-guru/import"
+              },
+              "response": []
+            },
+            {
+              "name": "Update Jadwal Guru",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "PUT",
+                "header": [{"key": "Accept", "value": "application/json"}, {"key": "Content-Type", "value": "application/json"}],
+                "body": {"mode": "raw", "raw": "{\n  \"nama_guru\": \"Nama Guru Diperbarui\",\n  \"kode_guru\": \"21\",\n  \"hari_id\": 2\n}", "options": {"raw": {"language": "json"}}},
+                "url": "{{BASE_URL}}/api/v1/admin/jadwal-guru/{{JADWAL_GURU_ID}}"
+              },
+              "response": []
+            },
+            {
+              "name": "Delete Jadwal Guru",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "DELETE",
+                "header": [{"key": "Accept", "value": "application/json"}],
+                "url": "{{BASE_URL}}/api/v1/admin/jadwal-guru/{{JADWAL_GURU_ID}}"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Rekap Kehadiran Guru",
+          "item": [
+            {
+              "name": "Preview Rekap Harian",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}],
+                "url": "{{BASE_URL}}/api/v1/admin/rekap-kehadiran-guru?type=daily&date=2026-12-07"
+              },
+              "response": []
+            },
+            {
+              "name": "Preview Rekap Mingguan",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}],
+                "url": "{{BASE_URL}}/api/v1/admin/rekap-kehadiran-guru?type=weekly&start_date=2026-12-01&end_date=2026-12-07"
+              },
+              "response": []
+            },
+            {
+              "name": "Preview Rekap Bulanan",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [{"key": "Accept", "value": "application/json"}],
+                "url": "{{BASE_URL}}/api/v1/admin/rekap-kehadiran-guru?type=monthly&month=12&year=2026"
+              },
+              "response": []
+            },
+            {
+              "name": "Export Rekap Harian",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [],
+                "url": "{{BASE_URL}}/api/v1/admin/export-kehadiran-guru?type=daily&date=2026-12-07"
+              },
+              "response": []
+            },
+            {
+              "name": "Export Rekap Mingguan",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [],
+                "url": "{{BASE_URL}}/api/v1/admin/export-kehadiran-guru?type=weekly&start_date=2026-12-01&end_date=2026-12-07"
+              },
+              "response": []
+            },
+            {
+              "name": "Export Rekap Bulanan (Template PDF)",
+              "request": {
+                "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "{{USER_TOKEN}}", "type": "string"}]},
+                "method": "GET",
+                "header": [],
+                "url": "{{BASE_URL}}/api/v1/admin/export-kehadiran-guru?type=monthly&month=12&year=2026"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
           "name": "Manage Absensi",
           "item": [
             {
@@ -1263,6 +1392,16 @@
     {
       "key": "ABSENSI_ID",
       "value": "",
+      "type": "default"
+    },
+    {
+      "key": "JADWAL_GURU_ID",
+      "value": "1",
+      "type": "default"
+    },
+    {
+      "key": "JADWAL_GURU_FILE",
+      "value": "/home/luminancee/Development/PHP/Backend-Absensi-Penus/Daftar Guru yang seharusnya Hadir TA.2026-2027 Rev 27-10-2026.xlsx",
       "type": "default"
     }
   ]

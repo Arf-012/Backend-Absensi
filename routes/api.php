@@ -5,6 +5,7 @@ use App\Http\Controllers\API\Absensi\DinasLuarController;
 use App\Http\Controllers\API\Absensi\V2\AbsensiControllerV2;
 use App\Http\Controllers\API\Admin\AdminController;
 use App\Http\Controllers\API\Admin\JadwalGuruController;
+use App\Http\Controllers\API\Admin\GuruKehadiranReportController;
 use App\Http\Controllers\API\Auth\AuthController;
 use App\Http\Controllers\API\Laporan\LaporanController;
 use App\Http\Controllers\API\Laporan\LaporanTataUsahaController;
@@ -67,8 +68,13 @@ Route::middleware('auth:sanctum')->group(function () {
             // Jadwal Guru CRUD
             Route::get('/jadwal-guru', [JadwalGuruController::class, 'index']);
             Route::post('/jadwal-guru', [JadwalGuruController::class, 'store']);
+            Route::post('/jadwal-guru/import', [JadwalGuruController::class, 'import']);
             Route::put('/jadwal-guru/{id}', [JadwalGuruController::class, 'update']);
             Route::delete('/jadwal-guru/{id}', [JadwalGuruController::class, 'destroy']);
+
+            // Rekap kehadiran guru berdasarkan jadwal wajib dan absensi
+            Route::get('/rekap-kehadiran-guru', [GuruKehadiranReportController::class, 'preview']);
+            Route::get('/export-kehadiran-guru', [GuruKehadiranReportController::class, 'export']);
         });
         Route::prefix('/log')->group(function () {
             Route::get('/user/{user_id}', [LogController::class, 'logUser']);
@@ -100,3 +106,6 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::get('/waktu-server', function () {
     return now()->toDateTimeString();
 });
+
+Route::get('/rekap-kehadiran-guru', [GuruKehadiranReportController::class, 'preview']);
+Route::get('/export-kehadiran-guru', [GuruKehadiranReportController::class, 'export']);
